@@ -1,0 +1,334 @@
+{
+  "schema_version": 1,
+  "stage": "Exp4 generalization holdouts (ML-14)",
+  "environment": {
+    "python": "3.12.3",
+    "scikit_learn": "1.10.0",
+    "xgboost": "3.5.0",
+    "pandas": "3.1.2",
+    "numpy": "2.5.5",
+    "seed": 42
+  },
+  "model_name": "linear_svm",
+  "params": {
+    "C": 1,
+    "class_weight": "balanced"
+  },
+  "combo": "T2+P-full",
+  "tfidf": "T2",
+  "profile": "P-full",
+  "note": "Robustness evaluation only, never used for model selection. Uses full cleaned subsets, so rows may overlap the main test set. TF-IDF fit on the training side of each scenario only.",
+  "scenarios": {
+    "4a_platform_holdout_Facebook": {
+      "n_train": 3426,
+      "n_test": 1202,
+      "train_label_counts": {
+        "0": 2281,
+        "1": 1145
+      },
+      "test_label_counts": {
+        "0": 478,
+        "1": 724
+      },
+      "accuracy": 0.9451,
+      "precision": 0.9782,
+      "recall": 0.9296,
+      "f1": 0.9533,
+      "macro_f1": 0.9434,
+      "confusion_matrix": {
+        "tn": 463,
+        "fp": 15,
+        "fn": 51,
+        "tp": 673
+      }
+    },
+    "4a_platform_holdout_TikTok": {
+      "n_train": 3224,
+      "n_test": 1404,
+      "train_label_counts": {
+        "0": 1552,
+        "1": 1672
+      },
+      "test_label_counts": {
+        "0": 1207,
+        "1": 197
+      },
+      "accuracy": 0.8575,
+      "precision": 0.4937,
+      "recall": 0.599,
+      "f1": 0.5413,
+      "macro_f1": 0.7285,
+      "confusion_matrix": {
+        "tn": 1086,
+        "fp": 121,
+        "fn": 79,
+        "tp": 118
+      }
+    },
+    "4a_platform_holdout_X": {
+      "n_train": 2606,
+      "n_test": 2022,
+      "train_label_counts": {
+        "0": 1685,
+        "1": 921
+      },
+      "test_label_counts": {
+        "0": 1074,
+        "1": 948
+      },
+      "accuracy": 0.8803,
+      "precision": 0.9143,
+      "recall": 0.8217,
+      "f1": 0.8656,
+      "macro_f1": 0.8789,
+      "confusion_matrix": {
+        "tn": 1001,
+        "fp": 73,
+        "fn": 169,
+        "tp": 779
+      }
+    },
+    "4b_teknik_holdout_angka": {
+      "n_train": 4323,
+      "n_test": 677,
+      "train_label_counts": {
+        "0": 2612,
+        "1": 1711
+      },
+      "test_label_counts": {
+        "0": 388,
+        "1": 289
+      },
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "macro_f1": 1.0,
+      "confusion_matrix": {
+        "tn": 388,
+        "fp": 0,
+        "fn": 0,
+        "tp": 289
+      }
+    },
+    "4b_teknik_holdout_emoji": {
+      "n_train": 4303,
+      "n_test": 697,
+      "train_label_counts": {
+        "0": 2583,
+        "1": 1720
+      },
+      "test_label_counts": {
+        "0": 417,
+        "1": 280
+      },
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "macro_f1": 1.0,
+      "confusion_matrix": {
+        "tn": 417,
+        "fp": 0,
+        "fn": 0,
+        "tp": 280
+      }
+    },
+    "4b_teknik_holdout_font_unicode": {
+      "n_train": 4257,
+      "n_test": 743,
+      "train_label_counts": {
+        "0": 2548,
+        "1": 1709
+      },
+      "test_label_counts": {
+        "0": 452,
+        "1": 291
+      },
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "macro_f1": 1.0,
+      "confusion_matrix": {
+        "tn": 452,
+        "fp": 0,
+        "fn": 0,
+        "tp": 291
+      }
+    },
+    "4b_teknik_holdout_homoglyph": {
+      "n_train": 4280,
+      "n_test": 720,
+      "train_label_counts": {
+        "0": 2566,
+        "1": 1714
+      },
+      "test_label_counts": {
+        "0": 434,
+        "1": 286
+      },
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "macro_f1": 1.0,
+      "confusion_matrix": {
+        "tn": 434,
+        "fp": 0,
+        "fn": 0,
+        "tp": 286
+      }
+    },
+    "4b_teknik_holdout_kapital": {
+      "n_train": 4290,
+      "n_test": 710,
+      "train_label_counts": {
+        "0": 2579,
+        "1": 1711
+      },
+      "test_label_counts": {
+        "0": 421,
+        "1": 289
+      },
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "macro_f1": 1.0,
+      "confusion_matrix": {
+        "tn": 421,
+        "fp": 0,
+        "fn": 0,
+        "tp": 289
+      }
+    },
+    "4b_teknik_holdout_pemisah": {
+      "n_train": 4275,
+      "n_test": 725,
+      "train_label_counts": {
+        "0": 2557,
+        "1": 1718
+      },
+      "test_label_counts": {
+        "0": 443,
+        "1": 282
+      },
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "macro_f1": 1.0,
+      "confusion_matrix": {
+        "tn": 443,
+        "fp": 0,
+        "fn": 0,
+        "tp": 282
+      }
+    },
+    "4b_teknik_holdout_polos": {
+      "n_train": 4272,
+      "n_test": 728,
+      "train_label_counts": {
+        "0": 2555,
+        "1": 1717
+      },
+      "test_label_counts": {
+        "0": 445,
+        "1": 283
+      },
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "macro_f1": 1.0,
+      "confusion_matrix": {
+        "tn": 445,
+        "fp": 0,
+        "fn": 0,
+        "tp": 283
+      }
+    },
+    "4c_template_holdout": {
+      "n_train": 3866,
+      "n_test": 1134,
+      "train_label_counts": {
+        "0": 2319,
+        "1": 1547
+      },
+      "test_label_counts": {
+        "0": 681,
+        "1": 453
+      },
+      "accuracy": 0.8263,
+      "precision": 0.7133,
+      "recall": 0.9448,
+      "f1": 0.8129,
+      "macro_f1": 0.8254,
+      "confusion_matrix": {
+        "tn": 509,
+        "fp": 172,
+        "fn": 25,
+        "tp": 428
+      },
+      "held_out_templates": [
+        "J01",
+        "J07",
+        "J11",
+        "J12",
+        "N02",
+        "N04",
+        "N12",
+        "N13",
+        "N23"
+      ]
+    },
+    "4d_train_hf_test_upload": {
+      "n_train": 4628,
+      "n_test": 5000,
+      "train_label_counts": {
+        "0": 2759,
+        "1": 1869
+      },
+      "test_label_counts": {
+        "0": 3000,
+        "1": 2000
+      },
+      "accuracy": 0.7,
+      "precision": 0.6316,
+      "recall": 0.6,
+      "f1": 0.6154,
+      "macro_f1": 0.6847,
+      "confusion_matrix": {
+        "tn": 2300,
+        "fp": 700,
+        "fn": 800,
+        "tp": 1200
+      }
+    },
+    "4d_train_upload_test_hf": {
+      "n_train": 5000,
+      "n_test": 4628,
+      "train_label_counts": {
+        "0": 3000,
+        "1": 2000
+      },
+      "test_label_counts": {
+        "0": 2759,
+        "1": 1869
+      },
+      "accuracy": 0.7649,
+      "precision": 0.7799,
+      "recall": 0.5821,
+      "f1": 0.6667,
+      "macro_f1": 0.7425,
+      "confusion_matrix": {
+        "tn": 2452,
+        "fp": 307,
+        "fn": 781,
+        "tp": 1088
+      }
+    }
+  },
+  "wall_seconds": 9.8
+}

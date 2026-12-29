@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "stage": "Exp5 hyperparameter tuning (ML-12), train CV only",
+  "environment": {
+    "python": "3.12.3",
+    "scikit_learn": "1.10.0",
+    "xgboost": "3.5.0",
+    "pandas": "3.1.2",
+    "numpy": "2.5.5",
+    "seed": 42
+  },
+  "combo": "T2+P-full",
+  "tfidf": "T2",
+  "profile": "P-full",
+  "cv": "StratifiedKFold(5, shuffle=True, random_state=42), scoring f1_macro",
+  "search_parallelism": "search n_jobs=2, model internal n_jobs=1 (memory cap)",
+  "models": [
+    {
+      "model_name": "linear_svm",
+      "search": "grid",
+      "n_candidates": 14,
+      "best_params": {
+        "C": 1,
+        "class_weight": "balanced"
+      },
+      "cv_macro_f1_mean": 0.9813,
+      "cv_macro_f1_std": 0.0033,
+      "cv_recall_mean": 0.9706,
+      "cv_f1_mean": 0.9775,
+      "mean_fit_seconds": 0.632,
+      "tuning_wall_seconds": 29.8,
+      "artifact_pickle_bytes_full_train": 819563,
+      "predict_ms_per_text_sample500": 0.051,
+      "exportable_trivially": true
+    },
+    {
+      "model_name": "random_forest",
+      "search": "randomized",
+      "n_candidates": 15,
+      "best_params": {
+        "n_estimators": 200,
+        "min_samples_split": 5,
+        "max_features": "sqrt",
+        "max_depth": null
+      },
+      "cv_macro_f1_mean": 0.9803,
+      "cv_macro_f1_std": 0.001,
+      "cv_recall_mean": 0.9609,
+      "cv_f1_mean": 0.9762,
+      "mean_fit_seconds": 7.402,
+      "tuning_wall_seconds": 237.7,
+      "artifact_pickle_bytes_full_train": 59175412,
+      "predict_ms_per_text_sample500": 0.299,
+      "exportable_trivially": false
+    },
+    {
+      "model_name": "multinomial_nb",
+      "search": "grid",
+      "n_candidates": 10,
+      "best_params": {
+        "alpha": 0.01,
+        "fit_prior": false
+      },
+      "cv_macro_f1_mean": 0.9774,
+      "cv_macro_f1_std": 0.0023,
+      "cv_recall_mean": 0.9612,
+      "cv_f1_mean": 0.9727,
+      "mean_fit_seconds": 0.599,
+      "tuning_wall_seconds": 20.1,
+      "artifact_pickle_bytes_full_train": 1222386,
+      "predict_ms_per_text_sample500": 0.048,
+      "exportable_trivially": true
+    },
+    {
+      "model_name": "xgboost",
+      "search": "randomized",
+      "n_candidates": 20,
+      "best_params": {
+        "subsample": 1.0,
+        "n_estimators": 200,
+        "max_depth": 8,
+        "learning_rate": 0.2,
+        "colsample_bytree": 0.6
+      },
+      "cv_macro_f1_mean": 0.9732,
+      "cv_macro_f1_std": 0.0014,
+      "cv_recall_mean": 0.9473,
+      "cv_f1_mean": 0.9675,
+      "mean_fit_seconds": 16.096,
+      "tuning_wall_seconds": 1106.2,
+      "artifact_pickle_bytes_full_train": 969467,
+      "predict_ms_per_text_sample500": 0.093,
+      "exportable_trivially": false
+    },
+    {
+      "model_name": "decision_tree",
+      "search": "grid",
+      "n_candidates": 72,
+      "best_params": {
+        "criterion": "gini",
+        "max_depth": 40,
+        "min_samples_leaf": 1,
+        "min_samples_split": 5
+      },
+      "cv_macro_f1_mean": 0.9711,
+      "cv_macro_f1_std": 0.0049,
+      "cv_recall_mean": 0.9493,
+      "cv_f1_mean": 0.965,
+      "mean_fit_seconds": 1.839,
+      "tuning_wall_seconds": 348.1,
+      "artifact_pickle_bytes_full_train": 843795,
+      "predict_ms_per_text_sample500": 0.103,
+      "exportable_trivially": false
+    },
+    {
+      "model_name": "knn",
+      "search": "randomized",
+      "n_candidates": 10,
+      "best_params": {
+        "weights": "distance",
+        "n_neighbors": 15
+      },
+      "cv_macro_f1_mean": 0.9703,
+      "cv_macro_f1_std": 0.0046,
+      "cv_recall_mean": 0.9522,
+      "cv_f1_mean": 0.9642,
+      "mean_fit_seconds": 0.627,
+      "tuning_wall_seconds": 35.1,
+      "artifact_pickle_bytes_full_train": 3083537,
+      "predict_ms_per_text_sample500": 0.198,
+      "exportable_trivially": false
+    }
+  ],
+  "wall_seconds": 1779.0
+}

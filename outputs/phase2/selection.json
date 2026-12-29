@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "rule": "plan section 7: CV macro-F1, tie recall, tie size/speed, deployability",
+  "steps": [
+    "Step 1 highest CV macro-F1: linear_svm 0.9813 +/- 0.0033.",
+    "Step 2 tie pool (within 0.5pt or one std of best): linear_svm (0.9813, recall 0.9706), random_forest (0.9803, recall 0.9609), multinomial_nb (0.9774, recall 0.9612).",
+    "Step 2 tie-break by CV recall class 1: linear_svm recall 0.9706.",
+    "Step 4 deployability (D-005): linear_svm exports trivially to JSON (linear/NB weights)."
+  ],
+  "cv_winner": "linear_svm",
+  "selected_model": "linear_svm",
+  "selected_params": {
+    "C": 1,
+    "class_weight": "balanced"
+  },
+  "selected_cv_macro_f1": 0.9813,
+  "selected_cv_macro_f1_std": 0.0033,
+  "selected_cv_recall": 0.9706,
+  "combo": "T2+P-full",
+  "tfidf": "T2",
+  "profile": "P-full",
+  "environment": {
+    "python": "3.12.3",
+    "scikit_learn": "1.10.0",
+    "xgboost": "3.5.0",
+    "pandas": "3.1.2",
+    "numpy": "2.5.5",
+    "seed": 42
+  }
+}

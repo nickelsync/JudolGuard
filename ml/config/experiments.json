@@ -1,0 +1,21 @@
+{
+  "seed": 42,
+  "split": {
+    "test_size": 0.2,
+    "stratify_by": "label x source",
+    "seed": 42,
+    "note": "D-011 combined dataset; Exp4 holdouts platform/teknik/template/source separate"
+  },
+  "cv": {
+    "folds": 5,
+    "scoring": "f1_macro"
+  },
+  "algorithms": [
+    "knn",
+    "decision_tree",
+    "random_forest",
+    "xgboost",
+    "multinomial_nb",
+    "linear_svm"
+  ]
+}

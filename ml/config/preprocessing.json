@@ -1,0 +1,30 @@
+{
+  "profiles": {
+    "P-min": [
+      "strip_html",
+      "url_token",
+      "mention_token",
+      "casefold",
+      "collapse_ws"
+    ],
+    "P-full": [
+      "unicode_nfkc",
+      "homoglyph_map",
+      "strip_html",
+      "url_token",
+      "mention_token",
+      "casefold",
+      "separator_join",
+      "leet_map",
+      "slang_map",
+      "stopword_removal",
+      "collapse_ws"
+    ]
+  },
+  "url_token": "url",
+  "mention_token": "user",
+  "token_pattern": "(?u)\\b\\w\\w+\\b",
+  "stemming": "absent; deployable only via exported stem_map (D-006), Exp 3 decides",
+  "slang_map_file": "normalization_map.json (empty until verified entries exist)",
+  "stopwords_note": "negations kept: tidak, bukan, jangan, belum, tanpa"
+}

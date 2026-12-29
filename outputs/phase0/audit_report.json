@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "rows": 5000,
+  "columns": [
+    "text",
+    "label",
+    "teknik",
+    "template_id"
+  ],
+  "missing_or_empty": {
+    "text": 0,
+    "label": 0,
+    "teknik": 0,
+    "template_id": 0
+  },
+  "label_values": [
+    "0",
+    "1"
+  ],
+  "label_counts": {
+    "0": 3000,
+    "1": 2000
+  },
+  "label_share_pct": {
+    "0": 60.0,
+    "1": 40.0
+  },
+  "teknik_counts": {
+    "font_unicode": 743,
+    "polos": 728,
+    "pemisah": 725,
+    "homoglyph": 720,
+    "kapital": 710,
+    "emoji": 697,
+    "angka": 677
+  },
+  "teknik_x_label": {
+    "angka": {
+      "0": 388,
+      "1": 289
+    },
+    "emoji": {
+      "0": 417,
+      "1": 280
+    },
+    "font_unicode": {
+      "0": 452,
+      "1": 291
+    },
+    "homoglyph": {
+      "0": 434,
+      "1": 286
+    },
+    "kapital": {
+      "0": 421,
+      "1": 289
+    },
+    "pemisah": {
+      "0": 443,
+      "1": 282
+    },
+    "polos": {
+      "0": 445,
+      "1": 283
+    }
+  },
+  "teknik_label1_share_pct": {
+    "angka": 42.7,
+    "emoji": 40.2,
+    "font_unicode": 39.2,
+    "homoglyph": 39.7,
+    "kapital": 40.7,
+    "pemisah": 38.9,
+    "polos": 38.9
+  },
+  "templates": {
+    "count": 42,
+    "judol_templates": 18,
+    "non_templates": 24,
+    "templates_with_multiple_labels": 0,
+    "rows_per_template_min": 7,
+    "rows_per_template_max": 316,
+    "smallest": {
+      "N22": 7,
+      "N09": 40,
+      "N21": 41,
+      "N17": 48,
+      "N11": 50
+    },
+    "largest": {
+      "N18": 316,
+      "N20": 283,
+      "N13": 268,
+      "N10": 170,
+      "N01": 167
+    },
+    "template_x_teknik_zero_cells": 2
+  },
+  "duplicates": {
+    "exact_text_unique": 5000,
+    "exact_text_duplicate_rows": 0,
+    "normalized_unique": 5000,
+    "normalized_duplicate_rows": 0,
+    "normalized_conflicting_label_groups": 0,
+    "core_unique": 5000,
+    "core_duplicate_rows": 0,
+    "core_conflicting_label_groups": 0
+  },
+  "text_length_chars": {
+    "count": 5000.0,
+    "mean": 50.7,
+    "std": 8.84,
+    "min": 31.0,
+    "25%": 45.0,
+    "50%": 50.0,
+    "75%": 55.0,
+    "max": 99.0
+  },
+  "text_length_chars_by_label_mean": {
+    "0": 48.59,
+    "1": 53.88
+  },
+  "tokens_regex_word2plus": {
+    "vocab_size": 948,
+    "total_tokens": 39993,
+    "singleton_vocab": 59,
+    "mean_tokens_per_text": 8.0,
+    "zero_token_texts": 0,
+    "at_most_2_token_texts": 18
+  },
+  "surface_features": {
+    "rows_with_url": 0,
+    "rows_with_mention": 0,
+    "rows_with_non_ascii": 2160,
+    "rows_with_digit": 3568
+  },
+  "conflicting_label_rows": [],
+  "verdict": "Clean as a table (no missing, no duplicates, no conflicting labels), but it does NOT match the docs dataset: no id/text_caption/image_path/platform, 5000 rows not 5028, and text is template-generated across 7 obfuscation techniques (teknik) and 42 templates. Docs must be adapted before Phase 1."
+}

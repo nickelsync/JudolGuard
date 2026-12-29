@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "exploratory_full_data": true,
+  "note": "EDA on full cleaned data, exploratory only. Model vocabulary/IDF must be fit on train/CV folds only.",
+  "n_raw": 10028,
+  "n_clean": 9628,
+  "label_counts": {
+    "0": 5759,
+    "1": 3869
+  },
+  "source_x_label": {
+    "hf": {
+      "0": 2759,
+      "1": 1869
+    },
+    "upload": {
+      "0": 3000,
+      "1": 2000
+    }
+  },
+  "platform_x_label_hf_only": {
+    "Facebook": {
+      "0": 478,
+      "1": 724
+    },
+    "TikTok": {
+      "0": 1207,
+      "1": 197
+    },
+    "X": {
+      "0": 1074,
+      "1": 948
+    }
+  },
+  "teknik_x_label_upload_only": {
+    "angka": {
+      "0": 388,
+      "1": 289
+    },
+    "emoji": {
+      "0": 417,
+      "1": 280
+    },
+    "font_unicode": {
+      "0": 452,
+      "1": 291
+    },
+    "homoglyph": {
+      "0": 434,
+      "1": 286
+    },
+    "kapital": {
+      "0": 421,
+      "1": 289
+    },
+    "pemisah": {
+      "0": 443,
+      "1": 282
+    },
+    "polos": {
+      "0": 445,
+      "1": 283
+    }
+  },
+  "templates_upload_only": {
+    "count": 42,
+    "rows_per_template_min": 7,
+    "rows_per_template_max": 316
+  },
+  "text_len_chars_by_source_label_median": {
+    "hf/0": 125.0,
+    "hf/1": 266.0,
+    "upload/0": 48.0,
+    "upload/1": 53.0
+  },
+  "mean_tokens_per_text_by_source": {
+    "hf": 38.0,
+    "upload": 8.0
+  }
+}

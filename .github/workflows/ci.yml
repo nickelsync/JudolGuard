@@ -1,0 +1,22 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      # npm test includes tests/parity.test.ts: the Python↔TypeScript golden
+      # parity check (100% label match, score diff <= 1e-5) against the
+      # committed public/artifacts/model.json + golden_tests.json.
+      - run: npm test
+      - run: npm run lint
+      - run: npm run build

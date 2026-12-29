@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "stage": "load+audit (ML-02, ML-03)",
+  "source": "uploaded JudolGuardData.rar -> data/raw/judolguard_part1..5.csv",
+  "dataset_revision": null,
+  "dataset_revision_note": "Local upload, no Hugging Face revision recorded.",
+  "environment": {
+    "python": "3.12.3",
+    "pandas": "2.1.4"
+  },
+  "files": [
+    {
+      "file": "judolguard_part1.csv",
+      "bytes": 85373,
+      "sha256": "f703ed5766990d12bb82f7d3f5197c33ddb318130f36fed8be6011e874778567",
+      "utf8_bom": true,
+      "rows": 1000,
+      "columns": [
+        "text",
+        "label",
+        "teknik",
+        "template_id"
+      ],
+      "label_counts": {
+        "0": 600,
+        "1": 400
+      }
+    },
+    {
+      "file": "judolguard_part2.csv",
+      "bytes": 84187,
+      "sha256": "9509a3b6ae492f1176d4b3c12f5bc9df4769b4d03e49bb6b7acee7852de984f9",
+      "utf8_bom": true,
+      "rows": 1000,
+      "columns": [
+        "text",
+        "label",
+        "teknik",
+        "template_id"
+      ],
+      "label_counts": {
+        "0": 600,
+        "1": 400
+      }
+    },
+    {
+      "file": "judolguard_part3.csv",
+      "bytes": 86649,
+      "sha256": "c4a5e50b23d0a90dbbd32afa4e24ddb5be4b247b324c700c3da1bef83a1a674c",
+      "utf8_bom": true,
+      "rows": 1000,
+      "columns": [
+        "text",
+        "label",
+        "teknik",
+        "template_id"
+      ],
+      "label_counts": {
+        "0": 600,
+        "1": 400
+      }
+    },
+    {
+      "file": "judolguard_part4.csv",
+      "bytes": 87670,
+      "sha256": "eba8b572b5d227a1d63c682ffe971f23ceb76e61ad8f3bba48ee102e429f707c",
+      "utf8_bom": true,
+      "rows": 1000,
+      "columns": [
+        "text",
+        "label",
+        "teknik",
+        "template_id"
+      ],
+      "label_counts": {
+        "0": 600,
+        "1": 400
+      }
+    },
+    {
+      "file": "judolguard_part5.csv",
+      "bytes": 89146,
+      "sha256": "fb6007e42c7e24c08605668b5b35eb845ca17ca5aaeb541107209329a949540e",
+      "utf8_bom": true,
+      "rows": 1000,
+      "columns": [
+        "text",
+        "label",
+        "teknik",
+        "template_id"
+      ],
+      "label_counts": {
+        "0": 600,
+        "1": 400
+      }
+    }
+  ],
+  "rows": 5000,
+  "columns": [
+    "text",
+    "label",
+    "teknik",
+    "template_id"
+  ],
+  "dtypes_as_read": {
+    "text": "string",
+    "label": "string",
+    "teknik": "string",
+    "template_id": "string"
+  },
+  "label_counts": {
+    "0": 3000,
+    "1": 2000
+  },
+  "docs_expected": {
+    "source": "Hugging Face 0xRafie/indonesian-gambling-multimodal-dataset (per docs)",
+    "rows": 5028,
+    "label_counts": {
+      "0": 2833,
+      "1": 2195
+    },
+    "columns": [
+      "id",
+      "text_caption",
+      "image_path",
+      "platform",
+      "label"
+    ]
+  },
+  "matches_docs": false
+}

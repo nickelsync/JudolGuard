@@ -1,0 +1,8 @@
+__pycache__/
+ml/outputs/
+.venv/
+node_modules/
+dist/
+.env.local
+*.log
+*_partial.json

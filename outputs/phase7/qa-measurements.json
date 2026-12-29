@@ -1,0 +1,274 @@
+{
+  "checks": [
+    {
+      "name": "detector artifacts (model+metrics) gzip < 5 MB budget",
+      "ok": true,
+      "detail": "207718 bytes"
+    },
+    {
+      "name": "model.json gzip < 3 MB target",
+      "ok": true,
+      "detail": "206420 bytes"
+    },
+    {
+      "name": "body/muted/faint text contrast >= 4.5:1 on surface",
+      "ok": true,
+      "detail": "{\"text #f5f5f5 on surface #101011\":17.44,\"muted #a1a1a6 on surface #101011\":7.39,\"faint #83838a on surface #101011\":5.05,\"faint #83838a on bg #0b0b0c\":5.23,\"danger #ef4444 on bg #0b0b0c\":5.23,\"success #22c55e on bg #0b0b0c\":8.63,\"warning #f59e0b on bg #0b0b0c\":9.16,\"primary-fg #0a0a0b on primary #fafafa\":18.96}"
+    },
+    {
+      "name": "first contentful paint < 2 s budget (local preview)",
+      "ok": true,
+      "detail": "FCP 264 ms, networkidle 1085 ms"
+    },
+    {
+      "name": "no horizontal overflow 360/768/1440 x 7 routes",
+      "ok": true,
+      "detail": "none"
+    },
+    {
+      "name": "keyboard Tab reaches detector textarea",
+      "ok": true,
+      "detail": "19 tabs"
+    },
+    {
+      "name": "focused textarea has visible outline",
+      "ok": true,
+      "detail": "solid 2px"
+    },
+    {
+      "name": "keyboard-only analyze (Ctrl+Enter) shows verdict",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "radar gauge has aria-label with model score",
+      "ok": true,
+      "detail": "Model score 0.58, promotion side"
+    },
+    {
+      "name": "models charts expose aria-labels",
+      "ok": true,
+      "detail": "2 labelled"
+    },
+    {
+      "name": "prefers-reduced-motion disables transitions/animations",
+      "ok": true,
+      "detail": "{\"transition\":\"1e-05s\",\"animation\":\"1e-05s\"}"
+    },
+    {
+      "name": "single prediction median < 200 ms budget",
+      "ok": true,
+      "detail": "median 44 ms, p95 63 ms"
+    },
+    {
+      "name": "batch 5,000 rows < 30 s budget",
+      "ok": true,
+      "detail": "393 ms"
+    }
+  ],
+  "measurements": {
+    "artifact_sizes": {
+      "dataset_stats.json": {
+        "bytes": 48150,
+        "gzip_bytes": 5136
+      },
+      "error_analysis.json": {
+        "bytes": 4614,
+        "gzip_bytes": 1397
+      },
+      "experiments.json": {
+        "bytes": 30803,
+        "gzip_bytes": 3969
+      },
+      "golden_tests.json": {
+        "bytes": 366535,
+        "gzip_bytes": 74923
+      },
+      "manifest.json": {
+        "bytes": 3469,
+        "gzip_bytes": 1664
+      },
+      "metrics.json": {
+        "bytes": 5852,
+        "gzip_bytes": 1298
+      },
+      "model.json": {
+        "bytes": 879679,
+        "gzip_bytes": 206420
+      },
+      "nb_model.json": {
+        "bytes": 1260671,
+        "gzip_bytes": 256165
+      }
+    },
+    "detector_gzip_bytes": 207718,
+    "contrast_ratios": {
+      "text #f5f5f5 on surface #101011": 17.44,
+      "muted #a1a1a6 on surface #101011": 7.39,
+      "faint #83838a on surface #101011": 5.05,
+      "faint #83838a on bg #0b0b0c": 5.23,
+      "danger #ef4444 on bg #0b0b0c": 5.23,
+      "success #22c55e on bg #0b0b0c": 8.63,
+      "warning #f59e0b on bg #0b0b0c": 9.16,
+      "primary-fg #0a0a0b on primary #fafafa": 18.96
+    },
+    "browser": "Chromium headless shell (160.0.8195.19)",
+    "home_load_networkidle_ms": 1085,
+    "fcp_ms": 264,
+    "keyboard_tab_trail": [
+      {
+        "tag": "A",
+        "id": "",
+        "label": "Skip to content",
+        "outline": "solid 2px"
+      },
+      {
+        "tag": "A",
+        "id": "",
+        "label": "JudolGuard",
+        "outline": "solid 2px"
+      },
+      {
+        "tag": "A",
+        "id": "",
+        "label": "Home",
+        "outline": "solid 2px"
+      },
+      {
+        "tag": "A",
+        "id": "",
+        "label": "Detect",
+        "outline": "solid 2px"
+      },
+      {
+        "tag": "A",
+        "id": "",
+        "label": "Dataset",
+        "outline": "solid 2px"
+      },
+      {
+        "tag": "A",
+        "id": "",
+        "label": "Experiments",
+        "outline": "solid 2px"
+      },
+      {
+        "tag": "A",
+        "id": "",
+        "label": "Models",
+        "outline": "solid 2px"
+      },
+      {
+        "tag": "A",
+        "id": "",
+        "label": "About",
+        "outline": "solid 2px"
+      },
+      {
+        "tag": "A",
+        "id": "",
+        "label": "Documentation",
+        "outline": "solid 2px"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "label": "Documentation",
+        "outline": "solid 2px"
+      },
+      {
+        "tag": "A",
+        "id": "",
+        "label": "Try detector",
+        "outline": "solid 2px"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "label": "Try detector",
+        "outline": "solid 2px"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "label": "Single text",
+        "outline": "solid 2px"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "label": "Batch CSV",
+        "outline": "solid 2px"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "label": "Promotion example",
+        "outline": "solid 2px"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "label": "Obfuscated example",
+        "outline": "solid 2px"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "label": "Everyday example",
+        "outline": "solid 2px"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "label": "Anti-gambling example",
+        "outline": "solid 2px"
+      },
+      {
+        "tag": "TEXTAREA",
+        "id": "detect-text",
+        "label": "",
+        "outline": "solid 2px"
+      }
+    ],
+    "gauge_aria_label": "Model score 0.58, promotion side",
+    "models_chart_aria_labels": [
+      "CV macro-F1 vs test macro-F1. Linear SVM: CV (train) 0.9813, Test (held-out) 0.9864. Random Forest: CV (train) 0.9803, Test (held-out) 0.9832. NB: CV (train) 0.9774, Test (held-out) 0.9821. XGBoost: CV (train) 0.9732, Test (held-out) 0.9761. Decision Tree: CV (train) 0.9711, Test (held-out) 0.969. KNN: CV (train) 0.9703, Test (held-out) 0.9651.",
+      "Linear SVM on the held-out test set. True negative 1148, false positive 4, false negative 21, true positive 753."
+    ],
+    "reduced_motion": {
+      "transition": "1e-05s",
+      "animation": "1e-05s"
+    },
+    "single_prediction_ui_ms": {
+      "runs": 30,
+      "median": 44,
+      "p95": 63,
+      "max": 79,
+      "note": "click-to-verdict incl. render, model already loaded, headless Chromium local"
+    },
+    "demo_texts": {
+      "promotion": {
+        "verdict": "PROMOTION DETECTED",
+        "score": "+0.579",
+        "text": "Promo member baru di [SITUS]: deposit kecil, bonus new member, garansi kekalahan, klaim sekarang juga!"
+      },
+      "non_promotion": {
+        "verdict": "NON-PROMOTION",
+        "score": "-1.170",
+        "text": "Besok ada kelas data mining jam delapan pagi, jangan lupa bawa laptop dan catatan minggu lalu ya."
+      },
+      "ambiguous_anti_gambling": {
+        "verdict": "NON-PROMOTION",
+        "score": "-0.803",
+        "text": "Jangan main judi online, bonus dan jackpot itu jebakan, lebih baik uangnya ditabung untuk kebutuhan keluarga."
+      },
+      "ambiguous_news": {
+        "verdict": "NON-PROMOTION",
+        "score": "-0.179",
+        "text": "Pemerintah memblokir situs judi online yang menawarkan bonus deposit kepada masyarakat."
+      }
+    },
+    "batch_5000_ms": 393
+  }
+}

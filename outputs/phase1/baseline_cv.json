@@ -1,0 +1,179 @@
+{
+  "schema_version": 1,
+  "stage": "baseline CV (ML-09), train only, test untouched",
+  "environment": {
+    "python": "3.12.3",
+    "scikit_learn": "1.10.0",
+    "xgboost": "3.5.0",
+    "pandas": "3.1.2",
+    "seed": 42
+  },
+  "train_n": 7702,
+  "profile": "P-min",
+  "tfidf": "T2 (uni+bigram, sublinear, min_df=2, max_features=30000)",
+  "cv": "StratifiedKFold(5, shuffle=True, random_state=42)",
+  "models": [
+    {
+      "model_name": "linear_svm",
+      "profile": "P-min",
+      "tfidf": "T2",
+      "cv_macro_f1_mean": 0.9802,
+      "cv_macro_f1_std": 0.0029,
+      "cv_f1_mean": 0.9762,
+      "cv_precision_mean": 0.9846,
+      "cv_recall_mean": 0.968,
+      "cv_accuracy_mean": 0.981,
+      "fit_seconds_mean": 0.546,
+      "per_source_cv": {
+        "hf": {
+          "macro_f1": 0.9605,
+          "f1": 0.9523,
+          "recall": 0.9344,
+          "accuracy": 0.9622
+        },
+        "upload": {
+          "macro_f1": 0.9984,
+          "f1": 0.9981,
+          "recall": 0.9994,
+          "accuracy": 0.9985
+        }
+      },
+      "wall_seconds_total": 6.0
+    },
+    {
+      "model_name": "random_forest",
+      "profile": "P-min",
+      "tfidf": "T2",
+      "cv_macro_f1_mean": 0.9777,
+      "cv_macro_f1_std": 0.0027,
+      "cv_f1_mean": 0.973,
+      "cv_precision_mean": 0.9916,
+      "cv_recall_mean": 0.9551,
+      "cv_accuracy_mean": 0.9787,
+      "fit_seconds_mean": 3.176,
+      "per_source_cv": {
+        "hf": {
+          "macro_f1": 0.9583,
+          "f1": 0.9491,
+          "recall": 0.9164,
+          "accuracy": 0.9603
+        },
+        "upload": {
+          "macro_f1": 0.9956,
+          "f1": 0.9947,
+          "recall": 0.9912,
+          "accuracy": 0.9958
+        }
+      },
+      "wall_seconds_total": 34.3
+    },
+    {
+      "model_name": "multinomial_nb",
+      "profile": "P-min",
+      "tfidf": "T2",
+      "cv_macro_f1_mean": 0.9727,
+      "cv_macro_f1_std": 0.0036,
+      "cv_f1_mean": 0.9669,
+      "cv_precision_mean": 0.9859,
+      "cv_recall_mean": 0.9486,
+      "cv_accuracy_mean": 0.9739,
+      "fit_seconds_mean": 0.473,
+      "per_source_cv": {
+        "hf": {
+          "macro_f1": 0.95,
+          "f1": 0.9389,
+          "recall": 0.9043,
+          "accuracy": 0.9525
+        },
+        "upload": {
+          "macro_f1": 0.9935,
+          "f1": 0.9922,
+          "recall": 0.99,
+          "accuracy": 0.9938
+        }
+      },
+      "wall_seconds_total": 5.7
+    },
+    {
+      "model_name": "knn",
+      "profile": "P-min",
+      "tfidf": "T2",
+      "cv_macro_f1_mean": 0.9653,
+      "cv_macro_f1_std": 0.0045,
+      "cv_f1_mean": 0.9584,
+      "cv_precision_mean": 0.9607,
+      "cv_recall_mean": 0.9561,
+      "cv_accuracy_mean": 0.9666,
+      "fit_seconds_mean": 0.498,
+      "per_source_cv": {
+        "hf": {
+          "macro_f1": 0.9333,
+          "f1": 0.92,
+          "recall": 0.9117,
+          "accuracy": 0.936
+        },
+        "upload": {
+          "macro_f1": 0.9948,
+          "f1": 0.9938,
+          "recall": 0.9975,
+          "accuracy": 0.995
+        }
+      },
+      "wall_seconds_total": 11.6
+    },
+    {
+      "model_name": "xgboost",
+      "profile": "P-min",
+      "tfidf": "T2",
+      "cv_macro_f1_mean": 0.9649,
+      "cv_macro_f1_std": 0.0018,
+      "cv_f1_mean": 0.957,
+      "cv_precision_mean": 0.992,
+      "cv_recall_mean": 0.9244,
+      "cv_accuracy_mean": 0.9666,
+      "fit_seconds_mean": 16.531,
+      "per_source_cv": {
+        "hf": {
+          "macro_f1": 0.9399,
+          "f1": 0.9255,
+          "recall": 0.8729,
+          "accuracy": 0.9433
+        },
+        "upload": {
+          "macro_f1": 0.9877,
+          "f1": 0.9851,
+          "recall": 0.9725,
+          "accuracy": 0.9882
+        }
+      },
+      "wall_seconds_total": 168.0
+    },
+    {
+      "model_name": "decision_tree",
+      "profile": "P-min",
+      "tfidf": "T2",
+      "cv_macro_f1_mean": 0.9595,
+      "cv_macro_f1_std": 0.0049,
+      "cv_f1_mean": 0.9512,
+      "cv_precision_mean": 0.9614,
+      "cv_recall_mean": 0.9412,
+      "cv_accuracy_mean": 0.9612,
+      "fit_seconds_mean": 1.477,
+      "per_source_cv": {
+        "hf": {
+          "macro_f1": 0.928,
+          "f1": 0.9132,
+          "recall": 0.897,
+          "accuracy": 0.9311
+        },
+        "upload": {
+          "macro_f1": 0.9885,
+          "f1": 0.9862,
+          "recall": 0.9825,
+          "accuracy": 0.989
+        }
+      },
+      "wall_seconds_total": 15.8
+    }
+  ]
+}
