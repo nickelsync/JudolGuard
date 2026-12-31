@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { useArtifact } from "../lib/artifacts/useArtifact";
 import type { ModelArtifact } from "../lib/artifacts/schema";
 import { preprocess } from "../lib/nlp/preprocess";
-import { termIndex } from "../lib/nlp/tfidf";
+import { termIndex, tfidfWeights } from "../lib/nlp/tfidf";
 import { ngrams, tokenize } from "../lib/nlp/tokenize";
 import { preprocessTrace } from "../lib/nlp/trace";
 import { formatInt } from "../lib/utils";
@@ -19,6 +19,12 @@ function Lab({ model }: { model: ModelArtifact }) {
   const cleaned = useMemo(() => preprocess(text, cfg), [text, cfg]);
   const tokens = useMemo(() => tokenize(cleaned), [cleaned]);
   const vocab = useMemo(() => termIndex(model), [model]);
+  const charBlock = model.vectorizer.char_block;
+  const charMatches = useMemo(() => {
+    if (!charBlock) return 0;
+    const features = tfidfWeights(model, tokens, cleaned);
+    return [...features.keys()].filter((idx) => idx >= vocab.size).length;
+  }, [charBlock, model, tokens, cleaned, vocab]);
   const grams = useMemo(
     () => ngrams(tokens, model.vectorizer.ngram_range),
     [tokens, model],
@@ -71,7 +77,7 @@ function Lab({ model }: { model: ModelArtifact }) {
             {[
               ["Profile", cfg.profile],
               [
-                "N-gram range",
+                "Word n-gram range",
                 `${model.vectorizer.ngram_range[0]}–${model.vectorizer.ngram_range[1]} (unigram + bigram)`,
               ],
               [
@@ -81,9 +87,15 @@ function Lab({ model }: { model: ModelArtifact }) {
               ["IDF", model.vectorizer.use_idf ? "yes, smooth" : "no"],
               ["Norm", model.vectorizer.norm.toUpperCase()],
               [
-                "Vocabulary",
+                "Word vocabulary",
                 `${formatInt(model.vectorizer.terms.length)} terms`,
               ],
+              ...(charBlock
+                ? [
+                    ["Character n-gram range", charBlock.ngram_range.join("–")],
+                    ["Character vocabulary", `${formatInt(charBlock.terms.length)} terms`],
+                  ]
+                : []),
               ["Token pattern", model.vectorizer.token_pattern],
               ["Stopwords", `${cfg.stopwords.length} (negations kept)`],
             ].map(([k, v]) => (
@@ -146,7 +158,7 @@ function Lab({ model }: { model: ModelArtifact }) {
 
         <Card className="p-5 sm:p-6">
           <h2 className="text-[11px] font-medium uppercase tracking-[0.08em] text-faint">
-            Tokens and n-grams vs vocabulary
+            Word n-grams vs vocabulary
           </h2>
           <p className="tabular mt-2 text-sm text-muted">
             {tokens.length} tokens · {grams.length} n-grams · {inVocab} in
@@ -155,8 +167,7 @@ function Lab({ model }: { model: ModelArtifact }) {
           </p>
           {grams.length === 0 ? (
             <p className="mt-3 text-sm text-muted">
-              No tokens of two or more characters, so the model sees an empty
-              vector and scores the intercept alone.
+              No word tokens of two or more characters.
             </p>
           ) : (
             <ul className="mt-3 flex flex-wrap gap-2" aria-label="N-grams">
@@ -181,6 +192,11 @@ function Lab({ model }: { model: ModelArtifact }) {
               })}
             </ul>
           )}
+          {charBlock ? (
+            <p className="mt-3 text-sm text-muted">
+              {formatInt(charMatches)} distinct character n-grams matched the vocabulary.
+            </p>
+          ) : null}
           <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-xs text-muted">
             <li className="flex items-center gap-2">
               <span

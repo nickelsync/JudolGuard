@@ -35,14 +35,16 @@ function SingleDetector({ model }: { model: ModelArtifact }) {
   const wordTokens = useMemo(() => tokenize(text.toLowerCase()).length, [text]);
   const tooLong = text.length > MAX_CHARS;
   const empty = text.trim() === "";
+  const modelMetrics = metrics.status === "ready" ? metrics.data : undefined;
+  const deployed = modelMetrics?.deployed;
   const deployedMacroF1 =
-    metrics.status === "ready"
-      ? (metrics.data.v4?.v4.test_original.macro_f1 ??
-        metrics.data.v2?.v2.test_original.macro_f1 ??
-        metrics.data.models.find(
-          (m) => m.model_name === metrics.data.selected_model,
-        )?.test.macro_f1)
-      : undefined;
+    deployed && deployed.model_version === model.model_version
+      ? deployed.evaluation.test_original.macro_f1
+      : (modelMetrics?.v4?.v4.test_original.macro_f1 ??
+        modelMetrics?.v2?.v2.test_original.macro_f1 ??
+        modelMetrics?.models.find(
+          (m) => m.model_name === modelMetrics.selected_model,
+        )?.test.macro_f1);
 
   function analyze() {
     if (empty || tooLong) return;

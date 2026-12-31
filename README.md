@@ -5,17 +5,17 @@ mengklasifikasikan teks berbahasa Indonesia sebagai **promosi judi online**
 (label 1) atau **non-promosi** (label 0). Klasifikatornya **dilatih sendiri**
 oleh tim: preprocessing P-full + TF-IDF (unigram+bigram) + enam algoritma
 klasik yang dibandingkan (KNN, Decision Tree, Random Forest, XGBoost,
-Multinomial Naive Bayes, Linear SVM). Model terdeploy adalah **Linear SVM**
-(C=1, `class_weight=balanced`), diekspor ke JSON dan dijalankan sepenuhnya di
-browser — teks yang dianalisis tidak dikirim ke server mana pun.
+Multinomial Naive Bayes, Linear SVM). Detektor memakai **Linear SVM v4.2**
+dengan fitur TF-IDF kata dan karakter, diekspor ke JSON dan dijalankan
+sepenuhnya di browser. Teks yang dianalisis tidak dikirim ke server.
 
 Tidak ada keyword/regex classifier, LLM/API, classifier pretrained, atau
 fallback heuristik di proyek ini (lihat `docs/RULES.md` §1). Regex hanya
 dipakai untuk preprocessing dan tokenisasi. Jika artefak model hilang atau
 tidak valid, aplikasi menampilkan error dan menonaktifkan prediksi.
 
-Hasil utama, **pada dataset dan protokol ini**: CV macro-F1 model terpilih
-0,9813; evaluasi test satu kali (n=1.926) macro-F1 0,9864, CI95
+Pada eksperimen awal v1, CV macro-F1 model terpilih adalah 0,9813.
+Evaluasi test satu kali (n=1.926) menghasilkan macro-F1 0,9864, CI95
 [0,9811, 0,9919], dengan macro-F1 per sumber HF 0,9717 dan upload 1,0000.
 Holdout generalisasi jauh lebih rendah pada pola yang belum pernah dilihat
 (template baru 0,8254, platform TikTok 0,7285, transfer antar-sumber
@@ -181,3 +181,30 @@ non-promosi, leet 99,9% promosi. Detail: `outputs/v4/LAPORAN_V4.md`,
 audit: `outputs/v4/AUDIT_DATASET_PUBLIK_2026.md`.
 Rerun: `.venv/bin/python -m ml.pipeline.run --stage v4` (butuh
 `data/raw_v4/`, tidak masuk zip; unduh ulang per audit).
+
+## Model v4.1
+
+Linear SVM dilatih ulang dengan contoh pendek penggunaan `gacor` dalam
+konteks sehari-hari, termasuk ibadah, makan, dan kicauan burung. Kalimat
+`SHOLAT PASTI GACOR` dan `AYO MAKAN BIAR GACOR` dipakai untuk tes regresi
+dan dikeluarkan dari data latih. Detektor teks tunggal dan Batch CSV
+memakai artefak v4.1 yang sama.
+
+Dengan 166 contoh sintetis tambahan, macro-F1 pada split asli yang
+dipakai ulang sebagai pembanding adalah 0,9848 (v4: 0,9837). Macro-F1
+pada holdout komentar berlabel manusia adalah 0,9233 (v4: 0,9231).
+
+Latih ulang dan ekspor dengan `python -m ml.pipeline.run --stage v4.1`.
+Tahap ini memakai CSV olahan v4 dan split yang sudah tersimpan di repo.
+
+## Model v4.2
+
+Training memakai 4.000 baris tambahan. Dataset berisi 1.200 komentar
+YouTube, 800 komentar dan ulasan SmSA, serta 2.000 contoh sintetis.
+TF-IDF karakter melengkapi unigram dan bigram kata untuk teks pendek,
+emoji dan karakter khusus. Riwayat sumber dan instruksi regenerasi ada
+di [catatan data v4.2](outputs/v4_2/README.md).
+
+Latih ulang dengan `python -m ml.pipeline.run --stage v4.2`. Evaluasi
+v4.2 dan pembanding v4.1 disimpan di
+[`outputs/v4_2/evaluation.json`](outputs/v4_2/evaluation.json).

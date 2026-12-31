@@ -10,6 +10,7 @@
  * exported coef order.
  */
 import type { ModelArtifact } from "../artifacts/schema";
+import { splitWhitespace } from "./preprocess";
 import { ngrams } from "./tokenize";
 
 const indexCache = new WeakMap<ModelArtifact, Map<string, number>>();
@@ -46,13 +47,16 @@ export function charWbGrams(
 ): string[] {
   const [minN, maxN] = ngramRange;
   const grams: string[] = [];
-  for (const word of cleaned.split(/\s+/)) {
+  for (const word of splitWhitespace(cleaned)) {
     if (!word) continue;
-    const padded = ` ${word} `;
+    // Python slices Unicode code points. JS strings index UTF-16 code units.
+    const padded = Array.from(` ${word} `);
     for (let n = minN; n <= maxN; n++) {
-      for (let i = 0; i + n <= padded.length; i++) {
-        grams.push(padded.slice(i, i + n));
+      grams.push(padded.slice(0, n).join(""));
+      for (let i = 1; i + n <= padded.length; i++) {
+        grams.push(padded.slice(i, i + n).join(""));
       }
+      if (n >= padded.length) break;
     }
   }
   return grams;

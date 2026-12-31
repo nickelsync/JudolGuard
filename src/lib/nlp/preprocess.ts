@@ -31,6 +31,10 @@ const TRAILING_DIGITS_RE = /^(.*?)([\p{Nd}]{2,})$/u;
 const HAS_DIGIT_RE = /\p{N}/u;
 const HAS_ALPHA_RE = /\p{L}/u;
 
+export function splitWhitespace(text: string): string[] {
+  return text.split(WS_SPLIT_RE);
+}
+
 function mapChars(s: string, map: Record<string, string>): string {
   return [...s].map((c) => map[c] ?? c).join("");
 }
@@ -95,8 +99,7 @@ export function preprocess(text: string, cfg: PreprocessingConfig): string {
         }
         break;
       case "stopword_removal":
-        s = s
-          .split(WS_SPLIT_RE)
+        s = splitWhitespace(s)
           .filter((w) => w !== "" && !stopwords.has(stripPunct(w)))
           .join(" ");
         break;

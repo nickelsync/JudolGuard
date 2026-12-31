@@ -77,6 +77,20 @@ describe("Detector (CF-01/CF-02)", () => {
     ).toBeTruthy();
   });
 
+  it.each([
+    ["GACOR", "Non-promotion"],
+    ["SHOLAT PASTI GACOR", "Non-promotion"],
+    ["AYO MAKAN BIAR GACOR", "Non-promotion"],
+    ["Yuk daftar slot gacor", "Promotion detected"],
+    ["𝐬𝐥𝐨𝐭 🎰 m4xw1n", "Promotion detected"],
+    ["Jadwal ujian https://sekolah.example/jadwal", "Non-promotion"],
+  ])("renders the verdict for %s", async (text, verdict) => {
+    const textarea = await renderDetector();
+    fireEvent.change(textarea, { target: { value: text } });
+    fireEvent.click(screen.getByRole("button", { name: /Analyze/ }));
+    expect(await screen.findByText(verdict)).toBeTruthy();
+  });
+
   it("guards: empty disables Analyze, short text warns", async () => {
     const textarea = await renderDetector();
     const analyze = screen.getByRole("button", {

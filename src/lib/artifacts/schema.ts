@@ -141,6 +141,14 @@ export const metricsSchema = z.looseObject({
   schema_version: z.literal(1),
   test_size: z.number(),
   selected_model: z.string(),
+  deployed: z
+    .looseObject({
+      model_version: z.string(),
+      evaluation: z.looseObject({
+        test_original: z.looseObject({ macro_f1: z.number() }),
+      }),
+    })
+    .optional(),
   v2: z
     .looseObject({
       v2: z.looseObject({

@@ -13,6 +13,7 @@ import { escapeCsvCell, parseCsv, toCsv } from "../src/lib/csv";
 import { predict } from "../src/lib/nlp/classifier";
 import { preprocess } from "../src/lib/nlp/preprocess";
 import { preprocessTrace } from "../src/lib/nlp/trace";
+import { charWbGrams } from "../src/lib/nlp/tfidf";
 import { EXAMPLES } from "../src/components/detector/shared";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -20,6 +21,11 @@ const model = parseArtifact(
   "model.json",
   JSON.parse(readFileSync(join(ROOT, "public/artifacts/model.json"), "utf-8")),
 );
+
+it("uses Unicode code points and emits short padded tokens once in char_wb", () => {
+  expect(charWbGrams("🎰⚡ a", [3, 5])).toEqual([" 🎰⚡", "🎰⚡ ", " 🎰⚡ ", " a "]);
+  expect(charWbGrams("a\uFEFFb", [3, 3])).toEqual([" a\uFEFF", "a\uFEFFb", "\uFEFFb "]);
+});
 
 describe("CSV parse/export (CF-03, BATCH-5)", () => {
   it("parses quoted cells, CRLF, BOM, and embedded commas/newlines", () => {

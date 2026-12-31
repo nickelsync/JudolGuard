@@ -39,7 +39,7 @@ from sklearn.svm import LinearSVC
 
 from ml.pipeline.augment_v2 import build as build_augmentation, norm_key
 from ml.pipeline.export import (
-    EDGE_CASES, HF_REVISION, preprocessing_block,
+    EDGE_CASES, HF_REVISION, preprocessing_block, save_json,
 )
 from ml.pipeline.phase1 import load_clean, tfidf
 from ml.pipeline.preprocess import preprocess, tokenize
@@ -58,11 +58,6 @@ def now_iso() -> str:
 
 def load_json(p: Path) -> dict:
     return json.loads(p.read_text(encoding="utf-8"))
-
-
-def save_json(p: Path, obj: dict) -> None:
-    p.parent.mkdir(parents=True, exist_ok=True)
-    p.write_text(json.dumps(obj, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
 def char_vec() -> TfidfVectorizer:
@@ -290,30 +285,42 @@ def main() -> int:
 
 
 # ------------------------------------------------------------------- export
-def export_artifacts(final, kind, c, w, a, b, results, aug_log, test, x_test, y_test):
-    trained_at = now_iso()
-    old_model = load_json(PUBLIC / "model.json")
-    feats = final.named_steps["feats"]
-    clf = final.named_steps["clf"]
-    if kind == "word":
-        word_vec, char_block = feats, None
-    else:
-        word_vec = dict(feats.transformer_list)["word"]
-        char_vec_ = dict(feats.transformer_list)["char"]
+def vectorizer_block(feats):
+    word_vec, char_block = feats, None
+    if isinstance(feats, FeatureUnion):
+        blocks = dict(feats.transformer_list)
+        word_vec, char_vec_ = blocks["word"], blocks["char"]
         char_block = {
             "analyzer": "char_wb",
-            "ngram_range": [3, 5],
+            "ngram_range": list(char_vec_.ngram_range),
             "sublinear_tf": True,
             "use_idf": True,
             "smooth_idf": True,
             "norm": "l2",
             "min_df": 2,
-            "max_features": 20000,
+            "max_features": char_vec_.max_features,
             "lowercase": False,
-            "weight": w,
+            "weight": feats.transformer_weights["char"],
             "terms": char_vec_.get_feature_names_out().tolist(),
             "idf": [float(v) for v in char_vec_.idf_],
         }
+    return {
+        "token_pattern": word_vec.token_pattern, "ngram_range": list(word_vec.ngram_range),
+        "sublinear_tf": True, "use_idf": True, "smooth_idf": True,
+        "norm": "l2", "min_df": word_vec.min_df, "max_features": word_vec.max_features,
+        "lowercase": False,
+        "terms": word_vec.get_feature_names_out().tolist(),
+        "idf": [float(v) for v in word_vec.idf_],
+        "char_block": char_block,
+    }
+
+
+def export_artifacts(final, kind, c, w, a, b, results, aug_log, test, x_test, y_test):
+    trained_at = now_iso()
+    old_model = load_json(PUBLIC / "model.json")
+    vectorizer = vectorizer_block(final.named_steps["feats"])
+    char_block = vectorizer["char_block"]
+    clf = final.named_steps["clf"]
     model = {
         "schema_version": 1,
         "model_name": "linear_svm",
@@ -323,16 +330,7 @@ def export_artifacts(final, kind, c, w, a, b, results, aug_log, test, x_test, y_
         "params": {"C": c, "class_weight": "balanced",
                    "features": kind, "char_weight": w if kind != "word" else None},
         "preprocessing": preprocessing_block(),
-        "vectorizer": {
-            "token_pattern": r"(?u)\b\w\w+\b",
-            "ngram_range": [1, 2],
-            "sublinear_tf": True, "use_idf": True, "smooth_idf": True,
-            "norm": "l2", "min_df": 2, "max_features": 30000,
-            "lowercase": False,
-            "terms": word_vec.get_feature_names_out().tolist(),
-            "idf": [float(v) for v in word_vec.idf_],
-            "char_block": char_block,
-        },
+        "vectorizer": vectorizer,
         "classifier": {
             "type": "linear", "classes": [0, 1],
             "coef": [float(v) for v in clf.coef_[0]],

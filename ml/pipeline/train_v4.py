@@ -38,7 +38,9 @@ from ml.pipeline.augment_v3 import build as build_v3
 from ml.pipeline.export import preprocessing_block
 from ml.pipeline.phase1 import load_clean, tfidf
 from ml.pipeline.preprocess import preprocess, tokenize
-from ml.pipeline.train_v2 import calibration_metrics, load_json, make_candidate, metrics, save_json, sigmoid
+from ml.pipeline.train_v2 import (
+    calibration_metrics, load_json, make_candidate, metrics, save_json, sigmoid, vectorizer_block,
+)
 from ml.pipeline.train_v3 import smsa_rows
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -339,31 +341,33 @@ def main() -> int:
     return 0
 
 
-def export_artifacts(final, best, a, b, results, test, x_test):
-    feats, clf = final.named_steps["feats"], final.named_steps["clf"]
+def export_artifacts(final, best, a, b, results, test, x_test, *, version="v4"):
+    clf = final.named_steps["clf"]
+    vectorizer = vectorizer_block(final.named_steps["feats"])
+    char_block = vectorizer["char_block"]
+    n_word = len(vectorizer["terms"])
+    n_char = len(char_block["terms"]) if char_block else 0
     model = {
         "schema_version": 1, "model_name": "linear_svm",
-        "model_version": "v4", "role": "deployed", "trained_at": now_iso(),
-        "params": {"C": best["C"], "class_weight": "balanced", "features": "word",
-                   "char_weight": None, "aug_weight": 1.0,
+        "model_version": version, "role": "deployed", "trained_at": now_iso(),
+        "params": {"C": best["C"], "class_weight": "balanced",
+                   "features": "word+char" if char_block else "word",
+                   "char_weight": char_block["weight"] if char_block else None, "aug_weight": 1.0,
                    "v4_combo": best["combo"], "v4_new_weight": best["new_weight"]},
         "preprocessing": preprocessing_block(),
-        "vectorizer": {"token_pattern": r"(?u)\b\w\w+\b", "ngram_range": [1, 2],
-                       "sublinear_tf": True, "use_idf": True, "smooth_idf": True,
-                       "norm": "l2", "min_df": 2, "max_features": 30000,
-                       "lowercase": False,
-                       "terms": feats.get_feature_names_out().tolist(),
-                       "idf": [float(v) for v in feats.idf_], "char_block": None},
+        "vectorizer": vectorizer,
         "classifier": {"type": "linear", "classes": [0, 1],
                        "coef": [float(v) for v in clf.coef_[0]],
                        "intercept": float(clf.intercept_[0]),
                        "decision_threshold": 0.0},
         "calibration": {"method": "platt_sigmoid", "a": a, "b": b,
-                        "trained_on": "out-of-fold decision scores, v4 training set",
+                        "trained_on": f"out-of-fold decision scores, {version} training set",
                         "note": "probability = sigmoid(a * model_score + b); "
                                 "calibrated promotion probability, not accuracy"},
     }
-    assert len(model["classifier"]["coef"]) == len(model["vectorizer"]["terms"])
+    if "contextual_negative_weight" in best:
+        model["params"]["contextual_negative_weight"] = best["contextual_negative_weight"]
+    assert len(model["classifier"]["coef"]) == n_word + n_char
 
     old_golden = load_json(PUBLIC / "golden_tests.json")
     nb_model = load_json(PUBLIC / "nb_model.json")
@@ -381,54 +385,21 @@ def export_artifacts(final, best, a, b, results, test, x_test):
             "expected_label": int(score > 0)})
     golden = {**old_golden,
               "note": ("Held-out test texts + edge cases for Python<->TS parity. "
-                       "expected_* from deployed model v4; nb_* from unchanged "
+                       f"expected_* from deployed model {version}; nb_* from unchanged "
                        "v1 NB comparison model."),
-              "model_version": "v4", "entries": entries}
+              "model_version": version, "entries": entries}
 
     metrics_art = load_json(PUBLIC / "metrics.json")
-    metrics_art["note"] = ("models[] = v1 Phase 2. v2 = 2026-12-27 retrain. "
-                           "v3 = 2026-12-29 hard-negative retrain. v4 = "
-                           "2026-12-29 public-dataset ablation retrain; "
-                           "original test reused as comparator.")
-    metrics_art["v4"] = {"model_version": "v4", "selected": results["selected"],
-                         "train_groups": results["train_groups"],
-                         "ablation": [{k: r[k] for k in ("combo", "C", "new_weight",
-                                                         "train_n", "composite",
-                                                         "test_original",
-                                                         "holdout_real_manual",
-                                                         "holdout_v3",
-                                                         "holdout_v2_synthetic",
-                                                         "smsa_validation_fpr",
-                                                         "examples")}
-                                      for r in results["ablation"]],
-                         "v4": results["v4"], "calibration": results["calibration"]}
     experiments_art = load_json(PUBLIC / "experiments.json")
-    experiments_art["experiments"] = [
-        e for e in experiments_art["experiments"]
-        if e["id"] != "exp8_v4_public_datasets"] + [{
-        "id": "exp8_v4_public_datasets",
-        "title": "Model v4: ablasi dataset publik (label manusia / kyyyy8 / ahmadigardi)",
-        "question": "Dataset publik mana yang benar-benar membuat model lebih pintar?",
-        "answers_rq": ["RQ4"], "protocol": results["protocol"],
-        "rows": [{"config": "+".join(r["combo"]) or "base_v3",
-                  "model_name": "linear_svm", "C": r["C"],
-                  "train_n": r["train_n"], "composite": r["composite"],
-                  "test_original_macro_f1": r["test_original"]["macro_f1"],
-                  "real_manual_holdout_macro_f1": r["holdout_real_manual"]["macro_f1"],
-                  "synthetic_holdout_macro_f1": r["holdout_v3"]["macro_f1"],
-                  "vocab_total": r["vocab_total"]}
-                 for r in results["ablation"]],
-        "selection": results["selected"],
-        "conclusion": "Lihat outputs/v4/LAPORAN_V4.md"}]
     dataset_art = load_json(PUBLIC / "dataset_stats.json")
-    dataset_art["v4_public_datasets"] = {
-        "note": "v4 additions chosen by ablation; human labels only from "
-                "alexandrokalindra (CC BY 4.0), kyyyy8 Apache-2.0 with "
-                "undocumented label provenance, ahmadigardi CC0 apparently "
-                "synthetic. Auto-labels never used. No YouTube API, no scraping.",
-        "selected_combo": best["combo"], "data_prep": results["data_prep"],
-        "train_groups": results["train_groups"],
-    }
+    if version == "v4":
+        update_ablation_metadata(metrics_art, experiments_art, dataset_art, results)
+    else:
+        metrics_art["deployed"] = {
+            "model_version": version, "selected": results["selected"],
+            "train_groups": results["train_groups"], "evaluation": results["evaluation"],
+            "calibration": results["calibration"],
+        }
 
     scores = final.decision_function(x_test)
     probs = sigmoid(a * scores + b)
@@ -449,8 +420,8 @@ def export_artifacts(final, best, a, b, results, test, x_test):
     fp = [e for e in errors if e["kind"] == "false_positive"]
     fn = [e for e in errors if e["kind"] == "false_negative"]
     error_art = {"schema_version": 1, "model_name": "linear_svm",
-                 "model_version": "v4",
-                 "note": "v4 errors on original test split (comparator).",
+                 "model_version": version,
+                 "note": f"{version} errors on original test split (comparator).",
                  "false_positive_total": len(fp), "false_negative_total": len(fn),
                  "top_errors": fp[:10] + fn[:10]}
 
@@ -470,13 +441,13 @@ def export_artifacts(final, best, a, b, results, test, x_test):
                        "dataset_stats.json", "error_analysis.json"))
     manifest = load_json(PUBLIC / "manifest.json")
     manifest.update({
-        "generated_at": now_iso(), "model_version": "v4",
+        "generated_at": now_iso(), "model_version": version,
         "deployed_params": model["params"],
-        "tfidf": {"config": "T2", "ngram_range": [1, 2], "min_df": 2,
+        "tfidf": {"config": "T2+char_wb(3-5)" if char_block else "T2",
+                  "ngram_range": [1, 2], "min_df": 2,
                   "max_features": 30000, "sublinear_tf": True,
-                  "vocab_size": len(model["vectorizer"]["terms"]),
-                  "char_vocab_size": 0,
-                  "vocab_total": len(model["vectorizer"]["terms"])},
+                  "vocab_size": n_word, "char_vocab_size": n_char,
+                  "vocab_total": n_word + n_char},
         "calibration": model["calibration"],
         "v4_public_datasets": dataset_art["v4_public_datasets"],
         "sizes": sizes, "detector_gzip_bytes": detector_gz,
@@ -485,8 +456,8 @@ def export_artifacts(final, best, a, b, results, test, x_test):
                          "gzip_bytes": sizes[name]["gzip_bytes"]}
                   for name in artifacts},
         "note": ("manifest.json tidak mencantumkan hash dirinya sendiri. "
-                 "Model v4 (2026-12-29): ablasi dataset publik + kalibrasi "
-                 "Platt. golden_tests.json hanya untuk parity test."),
+                 f"Model {version} dengan kalibrasi Platt. "
+                 "golden_tests.json hanya untuk parity test."),
     })
     manifest["environment"].update({
         "python": py_platform.python_version(),
@@ -498,9 +469,55 @@ def export_artifacts(final, best, a, b, results, test, x_test):
     for path in ART.glob("*.json"):
         shutil.copyfile(path, PUBLIC / path.name)
     print("artifacts exported; detector gz", detector_gz)
-    results["artifact_sizes"] = sizes
-    results["detector_gzip_bytes"] = detector_gz
-    save_json(OUT / "v4_results.json", results)
+    if version == "v4":
+        results["artifact_sizes"] = sizes
+        results["detector_gzip_bytes"] = detector_gz
+        save_json(OUT / "v4_results.json", results)
+
+
+def update_ablation_metadata(metrics_art, experiments_art, dataset_art, results):
+    metrics_art.pop("deployed", None)
+    metrics_art["note"] = ("models[] = v1 Phase 2. v2 = 2026-12-27 retrain. "
+                           "v3 = 2026-12-29 hard-negative retrain. v4 = "
+                           "2026-12-29 public-dataset ablation retrain; "
+                           "original test reused as comparator.")
+    metrics_art["v4"] = {"model_version": "v4", "selected": results["selected"],
+                         "train_groups": results["train_groups"],
+                         "ablation": [{k: r[k] for k in ("combo", "C", "new_weight",
+                                                         "train_n", "composite",
+                                                         "test_original",
+                                                         "holdout_real_manual",
+                                                         "holdout_v3",
+                                                         "holdout_v2_synthetic",
+                                                         "smsa_validation_fpr",
+                                                         "examples")}
+                                      for r in results["ablation"]],
+                         "v4": results["v4"], "calibration": results["calibration"]}
+    experiments_art["experiments"] = [
+        e for e in experiments_art["experiments"]
+        if e["id"] != "exp8_v4_public_datasets"] + [{
+        "id": "exp8_v4_public_datasets",
+        "title": "Model v4: ablasi dataset publik (label manusia / kyyyy8 / ahmadigardi)",
+        "question": "Dataset publik mana yang benar-benar membuat model lebih pintar?",
+        "answers_rq": ["RQ4"], "protocol": results["protocol"],
+        "rows": [{"config": "+".join(r["combo"]) or "base_v3",
+                  "model_name": "linear_svm", "C": r["C"],
+                  "train_n": r["train_n"], "composite": r["composite"],
+                  "test_original_macro_f1": r["test_original"]["macro_f1"],
+                  "real_manual_holdout_macro_f1": r["holdout_real_manual"]["macro_f1"],
+                  "synthetic_holdout_macro_f1": r["holdout_v3"]["macro_f1"],
+                  "vocab_total": r["vocab_total"]}
+                 for r in results["ablation"]],
+        "selection": results["selected"],
+        "conclusion": "Lihat outputs/v4/LAPORAN_V4.md"}]
+    dataset_art["v4_public_datasets"] = {
+        "note": "v4 additions chosen by ablation; human labels only from "
+                "alexandrokalindra (CC BY 4.0), kyyyy8 Apache-2.0 with "
+                "undocumented label provenance, ahmadigardi CC0 apparently "
+                "synthetic. Auto-labels never used. No YouTube API, no scraping.",
+        "selected_combo": results["selected"]["combo"], "data_prep": results["data_prep"],
+        "train_groups": results["train_groups"],
+    }
 
 
 if __name__ == "__main__":
